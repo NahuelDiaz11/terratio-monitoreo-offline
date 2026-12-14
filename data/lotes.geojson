@@ -1,0 +1,86 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "id": 1, "nombre": "La Loma 1", "cultivo": "Soja" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-61.19, -27.21],
+            [-61.179899, -27.21],
+            [-61.179899, -27.202814],
+            [-61.19, -27.202814],
+            [-61.19, -27.21]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": 2, "nombre": "La Loma 2", "cultivo": "Maíz" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-61.179899, -27.21],
+            [-61.170808, -27.21],
+            [-61.170808, -27.202814],
+            [-61.179899, -27.202814],
+            [-61.179899, -27.21]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": 3, "nombre": "El Bajo", "cultivo": "Soja" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-61.19, -27.210898],
+            [-61.180909, -27.210898],
+            [-61.178889, -27.21539],
+            [-61.183939, -27.218983],
+            [-61.19101, -27.216288],
+            [-61.19, -27.210898]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": 4, "nombre": "Callejón", "cultivo": "Maíz" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-61.170303, -27.21],
+            [-61.169697, -27.21],
+            [-61.169697, -27.201915],
+            [-61.170303, -27.201915],
+            [-61.170303, -27.21]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": 5, "nombre": "Monte Viejo", "cultivo": "Soja" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-61.177879, -27.211347],
+            [-61.169798, -27.211347],
+            [-61.169798, -27.219881],
+            [-61.176869, -27.219881],
+            [-61.177879, -27.211347]
+          ]
+        ]
+      }
+    }
+  ]
+}

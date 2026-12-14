@@ -1,0 +1,26 @@
+{
+  "name": "Terratio · Monitoreo de Lotes",
+  "short_name": "Terratio",
+  "description": "PWA offline-first para monitoreo de plagas en lotes agrícolas.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#18392d",
+  "theme_color": "#18392d",
+  "lang": "es-AR",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: terratio-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-terratio}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-terratio}
+      POSTGRES_DB: ${POSTGRES_DB:-terratio_monitoreo}
+    ports:
+      - "${POSTGRES_PORT:-55432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-terratio} -d ${POSTGRES_DB:-terratio_monitoreo}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    container_name: terratio-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-terratio}:${POSTGRES_PASSWORD:-terratio}@postgres:5432/${POSTGRES_DB:-terratio_monitoreo}?schema=public
+      PORT: 3001
+      UPLOADS_DIR: /app/uploads
+      FIELDS_GEOJSON_PATH: /app/data/lotes.geojson
+    ports:
+      - "${API_PORT:-3010}:3001"
+    volumes:
+      - api_uploads:/app/uploads
+
+volumes:
+  postgres_data:
+  api_uploads:

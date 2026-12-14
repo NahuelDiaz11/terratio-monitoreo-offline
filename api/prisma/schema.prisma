@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Field {
+  id                Int                @id
+  nombre            String
+  cultivo           String
+  geometry          Json
+  updatedAt         DateTime           @default(now()) @updatedAt @map("updated_at")
+  monitoringRecords MonitoringRecord[]
+
+  @@map("fields")
+}
+
+model MonitoringRecord {
+  id          String   @id @db.Uuid
+  fieldId     Int      @map("field_id")
+  field       Field    @relation(fields: [fieldId], references: [id], onDelete: Restrict)
+  pest        String
+  count       Int
+  observation String?
+  photoUrl    String?  @map("photo_url")
+  latitude    Float?
+  longitude   Float?
+  accuracy    Float?
+  recordedAt  DateTime @map("recorded_at")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@index([fieldId, recordedAt(sort: Desc), createdAt(sort: Desc)])
+  @@map("monitoring_records")
+}

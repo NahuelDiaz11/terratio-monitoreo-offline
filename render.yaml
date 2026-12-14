@@ -1,0 +1,23 @@
+databases:
+  - name: terratio-monitoreo-db
+    plan: free
+    databaseName: terratio_monitoreo
+    user: terratio
+
+services:
+  - type: web
+    name: terratio-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: terratio-monitoreo-db
+          property: connectionString
+      - key: UPLOADS_DIR
+        value: /app/uploads
+      - key: FIELDS_GEOJSON_PATH
+        value: /app/data/lotes.geojson

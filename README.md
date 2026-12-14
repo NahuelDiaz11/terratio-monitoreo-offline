@@ -2,6 +2,11 @@
 
 PWA offline-first para monitoreo de plagas en lotes agrícolas (Next.js + TypeScript + Leaflet + Dexie/IndexedDB) junto con su API REST (NestJS + TypeScript + Prisma + PostgreSQL).
 
+### Demo en vivo (PWA instalable)
+- **App (Vercel):** https://terratio-monitoreo-offline.vercel.app/
+- Podés abrirla desde Android (Chrome → *Instalar aplicación*) o iPhone (Safari → *Compartir → Agregar a inicio*) para probarla instalada con y sin conexión.
+- *Nota:* la API y PostgreSQL están deployados en el plan gratuito de Render; si lleva varios minutos sin actividad, el primer request puede demorar ~30 segundos en despertar el contenedor.
+
 ---
 
 ## 1. Cómo levantar todo en local
@@ -132,7 +137,7 @@ Para mover los 5 lotes desde Charata, Chaco (`-27.21°`) hasta la ubicación rea
 
 ### Fuera de alcance (según enunciado)
 - Autenticación, usuarios y permisos.
-- Deploy productivo con almacenamiento de fotos en S3/GCS.
+- Almacenamiento de fotos en la nube (S3/GCS): se guardan en disco local de la API según indica el enunciado.
 - Diseño visual avanzado más allá de una interfaz mobile-first limpia y usable con una mano.
 
 ### Qué haría distinto con más tiempo

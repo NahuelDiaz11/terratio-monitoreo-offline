@@ -1,6 +1,6 @@
-const APP_CACHE = 'terratio-shell-v6';
-const STATIC_CACHE = 'terratio-static-v6';
-const TILE_CACHE = 'terratio-tiles-v6';
+const APP_CACHE = 'terratio-shell-v7';
+const STATIC_CACHE = 'terratio-static-v7';
+const TILE_CACHE = 'terratio-tiles-v7';
 
 const PRECACHE_URLS = [
   '/',

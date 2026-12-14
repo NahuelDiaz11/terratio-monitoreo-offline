@@ -98,34 +98,36 @@ export default function MapView({
 
     const candidateIds = new Set(detection.candidates.map((c) => c.field.id));
     const assignedId = detection.assignedField?.id ?? null;
+    const hasManualOrAutoSelection = selectedFieldId !== null;
+    let selectedPolygon: L.Polygon | null = null;
 
     for (const field of fields) {
       const colors = getCropColors(field.cultivo);
-      const isAssigned = field.id === assignedId;
-      const isCandidate = candidateIds.has(field.id);
       const isSelected = field.id === selectedFieldId;
+      const isAssigned = field.id === assignedId;
+      const isActiveCandidate = candidateIds.has(field.id) && !hasManualOrAutoSelection;
 
       const latLngs = field.geometry.coordinates.map((ring) =>
         ring.map(([lon, lat]) => [lat, lon] as [number, number]),
       );
 
       const polygon = leaflet.polygon(latLngs, {
-        color: isAssigned
+        color: isSelected
           ? '#0f766e'
-          : isCandidate
+          : isActiveCandidate
             ? '#d97706'
-            : isSelected
-              ? '#1e40af'
+            : isAssigned
+              ? '#0f766e'
               : colors.border,
-        weight: isAssigned || isCandidate || isSelected ? 3 : 1.75,
-        dashArray: isCandidate && !isAssigned ? '6 4' : undefined,
+        weight: isSelected ? 4 : isActiveCandidate || isAssigned ? 3 : 1.75,
+        dashArray: isActiveCandidate ? '6 4' : undefined,
         fillColor: colors.fill,
-        fillOpacity: isAssigned ? 0.52 : isCandidate ? 0.44 : 0.34,
+        fillOpacity: isSelected ? 0.58 : isActiveCandidate ? 0.44 : 0.3,
       });
 
       polygon.bindTooltip(
         `<div style="text-align:center;line-height:1.15;">
-          <div style="font-weight:700;font-size:11px;color:#142e25;">${field.nombre}</div>
+          <div style="font-weight:700;font-size:11px;color:${isSelected ? '#0f766e' : '#142e25'};">${isSelected ? '✓ ' : ''}${field.nombre}</div>
           <div style="font-size:10px;color:#335346;">${field.cultivo} · #${field.id}</div>
         </div>`,
         {
@@ -140,6 +142,13 @@ export default function MapView({
       });
 
       polygon.addTo(group);
+      if (isSelected) {
+        selectedPolygon = polygon;
+      }
+    }
+
+    if (selectedPolygon) {
+      selectedPolygon.bringToFront();
     }
 
     const shouldRefit =
